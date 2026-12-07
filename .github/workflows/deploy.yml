@@ -1,0 +1,26 @@
+name: publish-showcase
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - site.zip
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack site
+        run: |
+          mkdir -p backup-maintenance
+          cp index.html backup-maintenance/index.html || true
+          unzip -o site.zip -x _headers
+          rm -f site.zip
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish SKY Studio showcase" || exit 0
+          git push
