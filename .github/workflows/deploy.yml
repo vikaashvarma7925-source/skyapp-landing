@@ -1,9 +1,6 @@
 name: publish-showcase
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - site.zip
 permissions:
   contents: write
 jobs:
@@ -15,8 +12,8 @@ jobs:
         run: |
           mkdir -p backup-maintenance
           cp index.html backup-maintenance/index.html || true
-          unzip -o site.zip -x _headers
-          rm -f site.zip
+          unzip -o 1-site.zip -x _headers
+          rm -f 1-site.zip
       - name: Commit
         run: |
           git config user.name "github-actions"
